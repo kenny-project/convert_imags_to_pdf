@@ -1,0 +1,31 @@
+#!/bin/bash
+# 图片转PDF转换脚本 - 快捷启动
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+echo "图片转PDF转换器"
+echo "=================="
+echo "图片目录: /home/wmh/Documents/证件"
+echo ""
+
+# 检查Python脚本是否存在
+if [ -f "${SCRIPT_DIR}/convert_pdf_simple.py" ]; then
+    echo "使用Python版本..."
+    echo ""
+    python3 "${SCRIPT_DIR}/convert_pdf_simple.py" "$@"
+elif [ -f "${SCRIPT_DIR}/convert_images_to_pdf.py" ]; then
+    echo "使用Python版本..."
+    echo ""
+    python3 "${SCRIPT_DIR}/convert_images_to_pdf.py" "$@"
+elif [ -f "${SCRIPT_DIR}/convert_images_to_pdf.sh" ]; then
+    echo "使用Shell版本..."
+    echo ""
+    bash "${SCRIPT_DIR}/convert_images_to_pdf.sh" "$@"
+else
+    echo "错误: 未找到转换脚本"
+    echo "请确保以下文件存在:"
+    echo "  - convert_pdf_simple.py (简单Python版本)"
+    echo "  - convert_images_to_pdf.py (Python版本)"
+    echo "  - convert_images_to_pdf.sh (Shell版本)"
+    exit 1
+fi
